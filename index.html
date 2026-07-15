@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Daily Mood Tracker</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="app-container">
+        
+        <div id="screen-welcome" class="screen active">
+            <div class="welcome-content">
+                <div class="logo-icon">✨</div>
+                <h1>Hello This is Daily Mood Tracker✨</h1>
+                <p class="subtitle">I'm here to listen to your story. Feel free to share anything you'd like🤗</p>
+                <button id="start-btn" class="main-btn">Let's get in!😊</button>
+            </div>
+        </div>
+
+        <div id="screen-confirm" class="screen">
+            <div class="header-nav">
+                <button class="back-btn" onclick="showScreen('screen-welcome')">← back</button>
+            </div>
+            <div class="content-box">
+                <h3>Hello, can i know your name?🤗</h3>
+                <input type="text" id="user-name" placeholder="Tulis nama panggilanmu..." autocomplete="off">
+                
+                <p class="question-text">Ready to check-mood and check-In?</p>
+                <div class="btn-group">
+                    <button id="btn-yes" class="main-btn">Yes, Ready!</button>
+                    <button id="btn-no" class="sub-btn">No, not yet</button>
+                </div>
+            </div>
+        </div>
+
+        <div id="screen-mood" class="screen">
+            <div class="header-nav">
+                <span class="step-indicator">Step 1 of 2</span>
+                <h2>How are you feeling today?</h2>
+            </div>
+            
+            <div class="mood-grid">
+                <button class="mood-card" data-mood="Happy">
+                    <span class="emoji">🤩</span>
+                    <span class="mood-label">Happy</span>
+                </button>
+                <button class="mood-card" data-mood="So So">
+                    <span class="emoji">😐</span>
+                    <span class="mood-label">So So</span>
+                </button>
+                <button class="mood-card" data-mood="Sad">
+                    <span class="emoji">😢</span>
+                    <span class="mood-label">Sad</span>
+                </button>
+                <button class="mood-card" data-mood="Tired">
+                    <span class="emoji">🥱</span>
+                    <span class="mood-label">Tired</span>
+                </button>
+                <button class="mood-card" data-mood="Angry">
+                    <span class="emoji">😠</span>
+                    <span class="mood-label">Angry</span>
+                </button>
+            </div>
+
+            <div class="input-group">
+                <label for="mood-desc">Deskripsikan perasaanmu hari ini:</label>
+                <textarea id="mood-desc" placeholder="Tuliskan di sini apa yang kamu rasakan..."></textarea>
+            </div>
+
+            <button id="next-to-checkin" class="main-btn">Lanjut ke Check-In →</button>
+        </div>
+
+        <div id="screen-checkin" class="screen">
+            <div class="header-nav">
+                <span class="step-indicator">Step 2 of 2</span>
+                <h2>Daily Fun Check-In</h2>
+            </div>
+
+            <div class="fact-box">
+                <span class="fact-tag">Daily Question 💡</span>
+                <p id="daily-fact">Memuat pertanyaan hari ini...</p>
+            </div>
+
+            <div class="input-group">
+                <label for="fact-reason">Tulis jawaban/alasanmu di sini: 😊</label>
+                <textarea id="fact-reason" placeholder="Ketik jawabanmu secara jujur dan santai..."></textarea>
+            </div>
+
+            <button id="submit-all" class="main-btn">Submit & Finish ✨</button>
+        </div>
+
+        <div id="screen-thankyou" class="screen">
+            <div class="welcome-content">
+                <div class="logo-icon">🎉</div>
+                <h1 id="thank-you-title">Thank You!</h1>
+                <p>Your check-in data for today has been saved successfully.</p>
+
+                <div class="summary-box">
+                    <h4>Check-in Summary:</h4>
+                    <p><strong>Name:</strong> <span id="summary-name">-</span></p>
+                    <p><strong>Mood:</strong> <span id="summary-mood">-</span></p>
+                    <p><strong>Mood Note:</strong> <span id="summary-note">-</span></p>
+                    <p><strong>Question:</strong> <span id="summary-question" style="font-style: italic; color: #4f46e5;">-</span></p>
+                    <p><strong>Your Answer:</strong> <span id="summary-fact">-</span></p>
+                </div>
+
+                <button id="restart-btn" class="main-btn">Back to Front</button>
+            </div>
+        </div>
+
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
